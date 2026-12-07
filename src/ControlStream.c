@@ -55,7 +55,11 @@ typedef struct _QUEUED_FRAME_FEC_STATUS {
 } QUEUED_FRAME_FEC_STATUS, *PQUEUED_FRAME_FEC_STATUS;
 
 typedef struct _QUEUED_ASYNC_CALLBACK {
+    LINKED_BLOCKING_QUEUE_ENTRY entry;
     int typeIndex;
+
+    // The union must be the last member since the clipboard, display list and
+    // clipboard image payloads extend past it into the rest of the allocation.
     union {
         struct {
             uint16_t controllerNumber;
@@ -110,7 +114,6 @@ typedef struct _QUEUED_ASYNC_CALLBACK {
             char data[1];
         } clipboardImageChunk;
     } data;
-    LINKED_BLOCKING_QUEUE_ENTRY entry;
 } QUEUED_ASYNC_CALLBACK, *PQUEUED_ASYNC_CALLBACK;
 
 static SOCKET ctlSock = INVALID_SOCKET;
